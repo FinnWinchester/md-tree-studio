@@ -6,6 +6,8 @@ export interface TreeNode {
   name: string
   isDir: boolean
   comment: string
+  /** Zero-based line in the parsed Markdown, or null for a node that has not been written yet. */
+  line: number | null
   children: TreeNode[]
 }
 

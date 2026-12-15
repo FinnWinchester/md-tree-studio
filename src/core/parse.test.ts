@@ -27,5 +27,6 @@ describe('parse', () => {
     const roots = parse('# Title\n```\na/\n  b.ts\n```\n')
     expect(roots[0].children[0]).toMatchObject({ id: '0.0', path: 'a/b.ts' })
     expect(roots[0].path).toBe('a/')
+    expect([roots[0].line, roots[0].children[0].line]).toEqual([2, 3])
   })
 })

@@ -5,8 +5,8 @@ const PREFIX = /^([\s│|]*(?:[├└]──|[├└]─|\|--|\+--|`--|\\--|[-*+
 // A note follows the name after " # ", " // ", " <- ", " ← " or " — ".
 const NOTE = /^(.*?)\s+(?:#|\/\/|<--?|←|—)\s+(.*)$/
 
-export function createNode(name: string, isDir: boolean, comment = ''): TreeNode {
-  return { id: '', path: '', name, isDir, comment, children: [] }
+export function createNode(name: string, isDir: boolean, comment = '', line: number | null = null): TreeNode {
+  return { id: '', path: '', name, isDir, comment, line, children: [] }
 }
 
 export function assignIds(nodes: TreeNode[], parentId = '', parentPath = ''): void {
@@ -22,7 +22,7 @@ export function parse(text: string): TreeNode[] {
   const roots: TreeNode[] = []
   const stack: { col: number; node: TreeNode }[] = []
 
-  for (const raw of text.split(/\r?\n/)) {
+  for (const [index, raw] of text.split(/\r?\n/).entries()) {
     const line = raw.replace(/\t/g, '  ')
     if (!line.trim() || /^\s*```/.test(line) || /^\s*#{1,6}\s/.test(line)) continue
 
@@ -38,7 +38,7 @@ export function parse(text: string): TreeNode[] {
     if (!name) continue
 
     while (stack.length && stack[stack.length - 1].col >= col) stack.pop()
-    const node = createNode(name, isDir, comment)
+    const node = createNode(name, isDir, comment, index)
     const parent = stack.length ? stack[stack.length - 1].node : null
     if (parent) {
       parent.children.push(node)

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useClipboard } from '@/composables/useClipboard'
+import { useNodeHover } from '@/composables/useNodeHover'
 import { useStatus } from '@/composables/useStatus'
 import { useStudio } from '@/composables/useStudio'
 import { useTreeEditor } from '@/composables/useTreeEditor'
@@ -18,6 +19,7 @@ const studio = useStudio()
 const editor = useTreeEditor()
 const status = useStatus()
 const clipboard = useClipboard()
+const hover = useNodeHover()
 
 const title = computed({
   get: () => studio.active.value.title,
@@ -45,7 +47,12 @@ const markdown = computed({
       <StatusText :text="status.message.value" />
       <BaseButton @click="editor.regenerateMarkdown()">Regenerate Markdown from preview</BaseButton>
     </PaneToolbar>
-    <BaseTextarea v-model="markdown" aria-label="Markdown structure" />
+    <BaseTextarea
+      v-model="markdown"
+      :highlighted-line="hover.hoveredLine.value"
+      aria-label="Markdown structure"
+      @hover-line="hover.hoverLine"
+    />
     <p class="hint">
       Paste a Markdown tree (<code>├──</code>) or plain indentation; it is always written back as a Markdown
       tree. End a name with <code>/</code> for an empty folder. Add a note after <code> # </code>. In the preview, hover a row

@@ -4,6 +4,7 @@ import { nextTick } from 'vue'
 import App from '@/App.vue'
 import { clearState } from '@/core/storage'
 import { resetHistory } from '@/composables/useHistory'
+import { resetNodeHover } from '@/composables/useNodeHover'
 import { resetStatus } from '@/composables/useStatus'
 import { resetStudio } from '@/composables/useStudio'
 import { resetTreeEditor } from '@/composables/useTreeEditor'
@@ -14,6 +15,7 @@ function fresh() {
   resetTreeEditor()
   resetHistory()
   resetStatus()
+  resetNodeHover()
   return mount(App, { attachTo: document.body })
 }
 
@@ -137,6 +139,28 @@ describe('App', () => {
     const regen = wrapper.findAll('button').find((b) => b.text().startsWith('Regenerate Markdown'))!
     await regen.trigger('click')
     expect((wrapper.find('textarea').element as HTMLTextAreaElement).value).toBe('site/\n├── index.html\n└── css/\n    └── app.css\n')
+    wrapper.unmount()
+  })
+
+  it('highlights the hovered line on both sides, also when sorted', async () => {
+    const wrapper = fresh()
+    const textarea = wrapper.find('textarea')
+    await textarea.setValue('# Title\n\nsite/\n  - index.html\n  - css/\n')
+    await wrapper.find('input[type="checkbox"]').setValue(true)
+    const rows = wrapper.findAll('.row')
+    expect(rows[1].text()).toContain('css')
+
+    await rows[1].trigger('mousemove')
+    expect(textarea.classes()).toContain('highlighted')
+    expect(textarea.attributes('style')).toContain(`--highlight-top: ${14 + 4 * 20.625}px`)
+    await rows[1].trigger('mouseleave')
+    expect(textarea.classes()).not.toContain('highlighted')
+
+    textarea.element.scrollTop = 0 // jsdom has no layout, so revealing the line above scrolled it
+    await textarea.trigger('mousemove', { clientY: 14 + 3.5 * 20.625 })
+    expect(wrapper.find('.row.highlighted').text()).toContain('index.html')
+    await textarea.trigger('mousemove', { clientY: 14 + 0.5 * 20.625 })
+    expect(wrapper.find('.row.highlighted').exists()).toBe(false)
     wrapper.unmount()
   })
 

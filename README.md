@@ -4,6 +4,7 @@ Write a folder structure in Markdown and see it as a file explorer. Edit either 
 
 - **Markdown to explorer:** bullet lists (`-` / `*`), ASCII trees (`├──`) or plain indentation. End a name with `/` for an empty folder and add a note after ` # `.
 - **Explorer to Markdown:** hover a row to add a file or folder, rename or delete. Drag rows to move them. Changes are written back in the style you were using.
+- **Linked hover:** hover a line on either side to highlight its counterpart on the other.
 - **Regenerate:** rebuild the Markdown from the preview (keep style, bullet list or ASCII tree), or rebuild the preview from the Markdown.
 - **Examples:** keep several structures, duplicate and delete them. They are stored in `localStorage`.
 - **Icons:** files and folders use the Atom Material icon set (JetBrains plugin, MIT) with `_dark` variants in the dark theme. The theme button lives in the app header.

@@ -1,16 +1,19 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import type { DropZone } from '@/types/tree'
 import { useDragState } from '@/composables/useDragState'
+import { useNodeHover } from '@/composables/useNodeHover'
 import { isSameOrInside } from '@/core/tree'
 
 const props = defineProps<{ tag: 'summary' | 'div'; nodeId: string; isDir: boolean; draggable?: boolean }>()
 const emit = defineEmits<{ dropped: [fromId: string, zone: DropZone] }>()
 
 const drag = useDragState()
+const hover = useNodeHover()
 const el = ref<HTMLElement>()
 const zone = ref<DropZone | null>(null)
 const dragging = ref(false)
+const isHighlighted = computed(() => hover.hoveredId.value === props.nodeId)
 
 const canDrop = () => drag.draggedId.value !== null && !isSameOrInside(props.nodeId, drag.draggedId.value)
 
@@ -63,11 +66,14 @@ function onDrop(event: DragEvent) {
     class="row"
     :class="{
       dragging,
+      highlighted: isHighlighted,
       'drop-into': zone === 'into',
       'drop-before': zone === 'before',
       'drop-after': zone === 'after',
     }"
     :draggable="draggable"
+    @mousemove="hover.hoverNode(nodeId)"
+    @mouseleave="hover.hoverNode(null)"
     @dragstart="onDragStart"
     @dragend="onDragEnd"
     @dragover="onDragOver"
@@ -96,6 +102,10 @@ summary.row::-webkit-details-marker {
 }
 .row:hover {
   background: var(--surface-2);
+}
+.highlighted,
+.highlighted:hover {
+  background: var(--accent-soft);
 }
 .dragging {
   opacity: 0.4;

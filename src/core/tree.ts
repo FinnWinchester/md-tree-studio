@@ -62,6 +62,19 @@ export function findNode(roots: TreeNode[], id: string): Located | null {
   return null
 }
 
+/** The node written on a Markdown line, or null for blank lines, headings and fences. */
+export function findNodeByLine(nodes: TreeNode[], line: number): TreeNode | null {
+  for (const node of nodes) {
+    const found = node.line === line ? node : findNodeByLine(node.children, line)
+
+    if (found) {
+      return found
+    }
+  }
+
+  return null
+}
+
 export function isSameOrInside(id: string, ancestorId: string): boolean {
   return id === ancestorId || id.startsWith(`${ancestorId}.`)
 }
