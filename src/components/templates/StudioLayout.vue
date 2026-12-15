@@ -22,7 +22,12 @@
   grid-template-columns: 1fr;
 }
 @media (min-width: 900px) {
+  .app {
+    height: 100dvh;
+    min-height: 0;
+  }
   .panes {
+    grid-template-rows: minmax(0, 1fr);
     grid-template-columns: 210px minmax(280px, 1fr) minmax(320px, 1.15fr);
   }
 }

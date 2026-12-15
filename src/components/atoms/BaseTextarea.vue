@@ -22,6 +22,11 @@ const model = defineModel<string>({ default: '' })
   white-space: pre;
   overflow: auto;
 }
+@media (min-width: 900px) {
+  .textarea {
+    min-height: 0;
+  }
+}
 .textarea:focus-visible {
   outline-offset: -2px;
 }

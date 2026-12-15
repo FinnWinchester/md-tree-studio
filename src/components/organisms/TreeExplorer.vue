@@ -59,6 +59,11 @@ function onDrop(event: DragEvent) {
   padding: 12px 14px 18px;
   min-height: 260px;
 }
+@media (min-width: 900px) {
+  .explorer {
+    min-height: 0;
+  }
+}
 .drop-root {
   outline: 2px dashed var(--accent);
   outline-offset: -6px;
