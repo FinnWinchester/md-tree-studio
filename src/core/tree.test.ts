@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { parse } from '@/core/parse'
 import { toAscii } from '@/core/serialize'
-import { addEntries, copyName, duplicateNode, countAll, moveNode, removeNode, renameNode, rootTarget, sortTree, updateNode } from '@/core/tree'
+import { addEntries, convertNode, copyName, duplicateNode, countAll, moveNode, removeNode, renameNode, rootTarget, sortTree, updateNode } from '@/core/tree'
 
 const sample = () => parse('- app/\n  - src/\n    - a.ts\n  - docs/\n  - README.md\n')
 const text = (roots: ReturnType<typeof parse>) => toAscii(roots)
@@ -22,6 +22,16 @@ describe('tree operations', () => {
     expect(renameNode(roots, '0.2', 'docs').status).toBe('error')
     expect(removeNode(roots, '0.1').status).toBe('ok')
     expect(countAll(roots)).toEqual({ folders: 2, files: 2 })
+  })
+
+  it('converts files and empty folders, and refuses folders with contents', () => {
+    const roots = sample()
+    expect(convertNode(roots, '0.2').status).toBe('ok')
+    expect(text(roots)).toContain('README.md/')
+    expect(convertNode(roots, '0.1').status).toBe('ok')
+    expect(text(roots)).not.toContain('docs/')
+    expect(convertNode(roots, '0.0').status).toBe('error')
+    expect(text(roots)).toContain('a.ts')
   })
 
   it('updates name and comment together', () => {

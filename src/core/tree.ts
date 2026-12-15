@@ -146,6 +146,23 @@ export function updateNode(roots: TreeNode[], id: string, edit: { name: string; 
   return OK
 }
 
+/** Turns a file into an empty folder, or an empty folder into a file. A folder with contents is refused, as they would be lost. */
+export function convertNode(roots: TreeNode[], id: string): EditResult {
+  const found = findNode(roots, id)
+
+  if (!found) {
+    return fail('That item no longer exists')
+  }
+
+  if (found.node.children.length > 0) {
+    return fail(`“${found.node.name}” isn’t empty, so it can’t become a file`)
+  }
+
+  found.node.isDir = !found.node.isDir
+
+  return OK
+}
+
 /** Goes before the leftmost dot: "a.test.ts" → "a (Copy).test.ts", "src" → "src (Copy)", ".env" → ".env (Copy)"; numbered when taken. */
 export function copyName(name: string, isDir: boolean, taken: (candidate: string) => boolean): string {
   const dot = isDir ? -1 : name.indexOf('.', 1)

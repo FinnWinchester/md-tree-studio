@@ -36,6 +36,7 @@ function onToggle(event: Event) {
         @commit-edit="editor.commitEdit(node, $event)"
         @cancel-edit="editor.cancelEdit()"
         @duplicate="editor.duplicate(node)"
+        @convert="editor.convert(node)"
         @remove="editor.deleteNode(node)"
         @dropped="(from, zone) => editor.move(from, node, zone)"
       />
@@ -54,6 +55,7 @@ function onToggle(event: Event) {
       @commit-edit="editor.commitEdit(node, $event)"
       @cancel-edit="editor.cancelEdit()"
       @duplicate="editor.duplicate(node)"
+      @convert="editor.convert(node)"
         @remove="editor.deleteNode(node)"
       @dropped="(from, zone) => editor.move(from, node, zone)"
     />

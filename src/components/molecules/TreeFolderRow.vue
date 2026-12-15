@@ -17,6 +17,7 @@ defineEmits<{
   commitEdit: [edit: { name: string; comment: string }]
   cancelEdit: []
   duplicate: []
+  convert: []
   remove: []
   dropped: [fromId: string, zone: DropZone]
 }>()
@@ -44,6 +45,7 @@ defineEmits<{
       @add-folder="$emit('addFolder')"
       @rename="$emit('rename')"
       @duplicate="$emit('duplicate')"
+      @convert="$emit('convert')"
       @remove="$emit('remove')"
     />
   </TreeRow>

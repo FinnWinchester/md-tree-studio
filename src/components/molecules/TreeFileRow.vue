@@ -13,6 +13,7 @@ const emit = defineEmits<{
   commitEdit: [edit: { name: string; comment: string }]
   cancelEdit: []
   duplicate: []
+  convert: []
   remove: []
   dropped: [fromId: string, zone: DropZone]
 }>()
@@ -35,7 +36,7 @@ function onDblclick() {
     />
     <NodeName v-else :name="node.name" />
     <NodeNote v-if="node.comment && !renaming" :text="node.comment" />
-    <RowActions v-if="!renaming" :name="node.name" :is-dir="false" @rename="$emit('rename')" @duplicate="$emit('duplicate')" @remove="$emit('remove')" />
+    <RowActions v-if="!renaming" :name="node.name" :is-dir="false" @rename="$emit('rename')" @duplicate="$emit('duplicate')" @convert="$emit('convert')" @remove="$emit('remove')" />
   </TreeRow>
 </template>
 

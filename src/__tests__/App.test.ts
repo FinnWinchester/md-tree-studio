@@ -164,6 +164,19 @@ describe('App', () => {
     wrapper.unmount()
   })
 
+  it('turns a file into a folder and back, and keeps folders with contents', async () => {
+    const wrapper = fresh()
+    const textarea = wrapper.find('textarea')
+    await textarea.setValue('site/\n└── css\n')
+    await wrapper.find('button[aria-label="Turn css into a folder"]').trigger('click')
+    expect((textarea.element as HTMLTextAreaElement).value).toBe('site/\n└── css/\n')
+    await wrapper.find('button[aria-label="Turn site into a file"]').trigger('click')
+    expect(wrapper.text()).toContain('isn’t empty')
+    await wrapper.find('button[aria-label="Turn css into a file"]').trigger('click')
+    expect((textarea.element as HTMLTextAreaElement).value).toBe('site/\n└── css\n')
+    wrapper.unmount()
+  })
+
   it('keeps the theme button in the app header, not in the preview', () => {
     const wrapper = fresh()
     expect(wrapper.find('header.top').text()).toContain('Theme')

@@ -2,7 +2,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import type { AddMode, DropZone, EditingState, EditResult, TreeNode } from '@/types/tree'
 import { parse } from '@/core/parse'
 import { serialize, toAscii } from '@/core/serialize'
-import { addEntries, collectFolderPaths, duplicateNode, moveNode, removeNode, renameNode, rootTarget, sortTree, updateNode } from '@/core/tree'
+import { addEntries, collectFolderPaths, convertNode, duplicateNode, moveNode, removeNode, renameNode, rootTarget, sortTree, updateNode } from '@/core/tree'
 import { useHistory } from '@/composables/useHistory'
 import { useStatus } from '@/composables/useStatus'
 import { useStudio } from '@/composables/useStudio'
@@ -104,6 +104,11 @@ function createTreeEditor() {
   function duplicate(node: TreeNode) {
     if (mutate((roots) => duplicateNode(roots, node.id))) status.show(`Duplicated ${node.name}`)
   }
+  function convert(node: TreeNode) {
+    if (mutate((roots) => convertNode(roots, node.id))) {
+      status.show(`Turned ${node.name} into a ${node.isDir ? 'file' : 'folder'}`)
+    }
+  }
   function move(fromId: string, target: TreeNode | null, zone: DropZone) {
     if (target && zone === 'into') collapsed.delete(target.path)
     mutate((roots) => moveNode(roots, fromId, target?.id ?? null, zone))
@@ -148,6 +153,7 @@ function createTreeEditor() {
     commitRename,
     commitEdit,
     duplicate,
+    convert,
     deleteNode,
     move,
     moveToTopLevel,

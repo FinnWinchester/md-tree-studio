@@ -2,7 +2,7 @@
 import BaseButton from '@/components/atoms/BaseButton.vue'
 
 defineProps<{ name: string; isDir: boolean }>()
-defineEmits<{ addFile: []; addFolder: []; rename: []; duplicate: []; remove: [] }>()
+defineEmits<{ addFile: []; addFolder: []; rename: []; duplicate: []; convert: []; remove: [] }>()
 </script>
 
 <template>
@@ -21,6 +21,15 @@ defineEmits<{ addFile: []; addFolder: []; rename: []; duplicate: []; remove: [] 
     </BaseButton>
     <BaseButton size="sm" variant="subtle" title="Duplicate" :aria-label="`Duplicate ${name}`" @click="$emit('duplicate')">
       duplicate
+    </BaseButton>
+    <BaseButton
+      size="sm"
+      variant="subtle"
+      :title="isDir ? 'Turn into a file' : 'Turn into a folder'"
+      :aria-label="`Turn ${name} into a ${isDir ? 'file' : 'folder'}`"
+      @click="$emit('convert')"
+    >
+      ⇄
     </BaseButton>
     <BaseButton size="sm" variant="subtle-danger" title="Delete" :aria-label="`Delete ${name}`" @click="$emit('remove')">
       delete
