@@ -122,6 +122,7 @@ function createTreeEditor() {
   }
   function regenerateMarkdown() {
     editing.value = null
+    mutate(() => ({ status: 'ok' }), { useView: true })
   }
   function regeneratePreview() {
     editing.value = null
