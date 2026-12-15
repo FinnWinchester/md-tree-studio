@@ -41,6 +41,7 @@ defineEmits<{
       v-if="!renaming"
       :name="node.name"
       is-dir
+      :allow-convert="node.children.length === 0"
       @add-file="$emit('addFile')"
       @add-folder="$emit('addFolder')"
       @rename="$emit('rename')"

@@ -36,7 +36,7 @@ function onDblclick() {
     />
     <NodeName v-else :name="node.name" />
     <NodeNote v-if="node.comment && !renaming" :text="node.comment" />
-    <RowActions v-if="!renaming" :name="node.name" :is-dir="false" @rename="$emit('rename')" @duplicate="$emit('duplicate')" @convert="$emit('convert')" @remove="$emit('remove')" />
+    <RowActions v-if="!renaming" :name="node.name" :is-dir="false" allow-convert @rename="$emit('rename')" @duplicate="$emit('duplicate')" @convert="$emit('convert')" @remove="$emit('remove')" />
   </TreeRow>
 </template>
 
