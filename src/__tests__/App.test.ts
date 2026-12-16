@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
 import App from '@/App.vue'
-import { clearState } from '@/core/storage'
+import { clearState, loadState } from '@/core/storage'
 import { resetHistory } from '@/composables/useHistory'
 import { resetNodeHover } from '@/composables/useNodeHover'
 import { resetStatus } from '@/composables/useStatus'
@@ -173,6 +173,24 @@ describe('App', () => {
     expect(wrapper.find('button[aria-label="Turn site into a file"]').exists()).toBe(false)
     await wrapper.find('button[aria-label="Turn css into a file"]').trigger('click')
     expect((textarea.element as HTMLTextAreaElement).value).toBe('site/\n└── css\n')
+    wrapper.unmount()
+  })
+
+  it('shows every folder alike when icons by name are off, and remembers it', async () => {
+    const wrapper = fresh()
+    const toggle = wrapper.findAll('label').find((label) => label.text() === 'Folder icons by name')!.find('input')
+    const folderIcons = () => new Set(wrapper.findAll('summary img.pack-icon').map((img) => img.attributes('src')))
+    const fileIcons = () => wrapper.findAll('div.row img.pack-icon').map((img) => img.attributes('src'))
+    const filesBefore = fileIcons()
+    expect(folderIcons().size).toBeGreaterThan(1)
+
+    await toggle.setValue(false)
+    expect(folderIcons().size).toBe(1)
+    expect(fileIcons()).toEqual(filesBefore)
+    expect(loadState()?.namedFolderIcons).toBe(false)
+
+    await toggle.setValue(true)
+    expect(folderIcons().size).toBeGreaterThan(1)
     wrapper.unmount()
   })
 

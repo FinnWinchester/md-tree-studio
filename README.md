@@ -7,7 +7,7 @@ Write a folder structure in Markdown and see it as a file explorer. Edit either 
 - **Linked hover:** hover a line on either side to highlight its counterpart on the other.
 - **Regenerate:** rebuild the Markdown from the preview (keep style, bullet list or ASCII tree), or rebuild the preview from the Markdown.
 - **Examples:** keep several structures, duplicate and delete them. They are stored in `localStorage`.
-- **Icons:** files and folders use the Atom Material icon set (JetBrains plugin, MIT) with `_dark` variants in the dark theme. The theme button lives in the app header.
+- **Icons:** files and folders use the Atom Material icon set (JetBrains plugin, MIT) with `_dark` variants in the dark theme. Turn off "Folder icons by name" to show every folder alike. The theme button lives in the app header.
 - **Export:** copy the tree as an ASCII tree or as a Markdown list. Undo covers explorer edits.
 
 ## Scripts

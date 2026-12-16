@@ -11,7 +11,7 @@ function uid(): string {
 
 function seedState(): PersistedState {
   const items = SEED_EXAMPLES.map((example) => ({ id: uid(), ...example }))
-  return { items, activeId: items[0].id, sort: false }
+  return { items, activeId: items[0].id, sort: false, namedFolderIcons: true }
 }
 
 function createStudio() {
@@ -19,6 +19,7 @@ function createStudio() {
   const items = ref<Example[]>(initial.items)
   const activeId = ref(initial.activeId)
   const sort = ref(initial.sort)
+  const namedFolderIcons = ref(initial.namedFolderIcons)
 
   const active = computed(() => items.value.find((item) => item.id === activeId.value) ?? items.value[0])
   const roots = computed(() => parse(active.value.md))
@@ -26,12 +27,13 @@ function createStudio() {
   const stats = computed(() => countAll(viewRoots.value))
 
   watch(
-    [items, activeId, sort],
+    [items, activeId, sort, namedFolderIcons],
     () =>
       saveState({
         items: items.value,
         activeId: activeId.value,
         sort: sort.value,
+        namedFolderIcons: namedFolderIcons.value,
       }),
     { deep: true },
   )
@@ -64,7 +66,7 @@ function createStudio() {
     activeId.value = items.value[0].id
   }
 
-  return { items, activeId, sort, active, roots, viewRoots, stats, select, setMarkdown, setTitle, create, duplicate, remove }
+  return { items, activeId, sort, namedFolderIcons, active, roots, viewRoots, stats, select, setMarkdown, setTitle, create, duplicate, remove }
 }
 
 let instance: ReturnType<typeof createStudio> | undefined

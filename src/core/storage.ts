@@ -6,6 +6,8 @@ export interface PersistedState {
   items: Example[]
   activeId: string
   sort: boolean
+  /** Pick folder icons by name; off shows the same icon for every folder. */
+  namedFolderIcons: boolean
 }
 
 export function loadState(): PersistedState | null {
@@ -22,6 +24,8 @@ export function loadState(): PersistedState | null {
       items: data.items as Example[],
       activeId: typeof data.activeId === 'string' ? data.activeId : (data.items as Example[])[0].id,
       sort: !!data.sort,
+      // On unless turned off, also for state saved before this setting existed.
+      namedFolderIcons: data.namedFolderIcons !== false,
     }
   } catch {
     return null

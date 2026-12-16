@@ -15,6 +15,7 @@ const editor = useTreeEditor()
     <BaseButton @click="editor.expandAll()">Expand all</BaseButton>
     <BaseButton @click="editor.collapseAll()">Collapse all</BaseButton>
     <BaseCheckbox v-model="studio.sort.value">Folders first</BaseCheckbox>
+    <BaseCheckbox v-model="studio.namedFolderIcons.value">Folder icons by name</BaseCheckbox>
     <BaseButton @click="editor.startAddAtRoot('add-file')">New file</BaseButton>
     <BaseButton @click="editor.startAddAtRoot('add-folder')">New folder</BaseButton>
     <BaseButton :disabled="!editor.canUndo.value" @click="editor.undo()">Undo</BaseButton>
